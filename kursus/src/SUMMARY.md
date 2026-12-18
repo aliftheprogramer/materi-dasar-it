@@ -2,7 +2,8 @@
 
 [Mulai kelas](index.md)
 
-- [Praktik gerbang logika](modul-01/index.md)
+- [Teori Gerbang Logika](modul-01/teori.md)
+- [Latihan Gerbang Logika](modul-01/index.md)
   - [Sesi 1 · Baca tabel kebenaran](modul-01/simulasi.md)
   - [Sesi 2 · Rangkai keputusan](modul-01/rangkaian.md)
   - [Sesi 3 · Jumlahkan dua bit](modul-01/penjumlah.md)
