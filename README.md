@@ -4,20 +4,32 @@ Kumpulan materi belajar berbahasa Indonesia. Buku 1, **Gerbang Logika**, dilengk
 
 ## Build dengan Docker
 
-Di InstaBox, rakit image satu kali dari root repository.
+Di InstaBox, rakit image dari root repository. Tahap builder memasang mdBook dan merakit situs. Image akhir hanya berisi berkas statis dan server Nginx.
 
 ```sh
-docker build -t materi-pengantar-sistem-informasi .
+docker build -t materi-pengantar-sistem-informasi:latest .
 ```
 
-Rakit situs dengan memasang folder repo ke container. File hasilnya ditulis ke `situs/` pada repository.
+Jalankan situs pada port 8080 di InstaBox:
 
 ```sh
-docker run --rm -v "$PWD:/work" materi-pengantar-sistem-informasi
+docker run -d --name materi-pengantar-sistem-informasi --restart unless-stopped -p 8080:80 materi-pengantar-sistem-informasi:latest
+instabox-port publish 8080
 ```
 
-Setelah `git pull --ff-only origin main`, ulangi perintah `docker run` untuk memperbarui build. Untuk pertama kali, tayangkan hasilnya dengan `instabox-port serve situs --port 8081`. Buka URL HTTPS yang dicetak. Jika server sudah berjalan, biarkan server menyajikan folder `situs/` yang sama.
+Buka URL HTTPS yang dicetak oleh `instabox-port publish`.
+
+Untuk menerbitkan perubahan berikutnya:
+
+```sh
+git pull --ff-only origin main
+docker build -t materi-pengantar-sistem-informasi:latest .
+docker rm -f materi-pengantar-sistem-informasi
+docker run -d --name materi-pengantar-sistem-informasi --restart unless-stopped -p 8080:80 materi-pengantar-sistem-informasi:latest
+```
+
+URL port yang sudah diterbitkan tetap menuju port 8080 setelah container diganti.
 
 Di laptop, `bash situs.sh` tetap menjalankan pratinjau lokal di [localhost:8000](http://localhost:8000).
 
-Folder `halaman-depan/`, `buku/src/`, dan `kursus/src/` berisi sumber. Folder `situs/` adalah hasil build dan diabaikan Git.
+Folder `halaman-depan/`, `buku/src/`, dan `kursus/src/` berisi sumber. Folder `situs/` adalah hasil build lokal dan diabaikan Git.
