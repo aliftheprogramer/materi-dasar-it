@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kumpulan materi pengantar sistem informasi dalam bahasa Indonesia. Mulai dari Gerbang Logika dengan buku, simulator, dan kelas praktik.">
+  <title>Materi Pengantar Sistem Informasi</title>
+  <link rel="stylesheet" href="assets/beranda.css">
+  <script src="kursus/assets/lab.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="./"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Materi Pengantar Sistem Informasi</a>
+      <nav aria-label="Navigasi utama">
+        <a href="buku/">Buku <span class="wide">referensi</span></a>
+        <a href="kursus/">Kelas</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="judul">
+      <div class="wrap hero-grid">
+        <div>
+          <h1 id="judul">Materi Pengantar<br>
+            <em>Sistem Informasi</em></h1>
+          <p class="lead">Bagaimana komputer mengambil keputusan dari angka 0 dan 1? Mulai dari gerbang logika, lalu rangkai gerbang untuk menjumlahkan bilangan biner.</p>
+          <a class="cta" href="kursus/">Mulai kelas Gerbang Logika <span aria-hidden="true">↗</span></a>
+          <p class="meta">Pemula <b aria-hidden="true">·</b> ±35 menit <b aria-hidden="true">·</b> Belajar mandiri</p>
+        </div>
+
+        <section class="board" data-lab="preview" aria-labelledby="board-title">
+          <div class="board-head">
+            <h2 id="board-title"><span aria-hidden="true">◈</span> Simulasi gerbang</h2>
+            <span class="board-id">AND / 2 INPUT</span>
+          </div>
+          <div class="schematic">
+            <div class="node input-a"><span>Input A</span><button type="button" data-input="a" aria-label="Input A" aria-pressed="true">1</button></div>
+            <div class="node input-b"><span>Input B</span><button type="button" data-input="b" aria-label="Input B" aria-pressed="false">0</button></div>
+            <div class="wire wire-a" data-wire="a" aria-hidden="true"></div>
+            <div class="wire wire-b" data-wire="b" aria-hidden="true"></div>
+            <div class="gate" aria-label="Gerbang AND">
+              <div class="gate-shape" aria-hidden="true"></div>
+              <b>AND</b>
+            </div>
+            <div class="wire wire-out" data-wire="y" aria-hidden="true"></div>
+            <div class="node output"><span>Output Y</span><output data-result aria-label="Output Y">0</output></div>
+          </div>
+          <div class="board-foot">
+            <code data-expression aria-live="polite">1 AND 0 = 0</code>
+            <span>Ketuk input untuk mengubah bit</span>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="paths wrap" aria-labelledby="jalur">
+      <h2 id="jalur">Buku 1 · Gerbang Logika</h2>
+      <div class="cards">
+        <a class="card" href="buku/">
+          <span class="card-icon" aria-hidden="true">▤</span>
+          <div>
+            <h3>Buku referensi</h3>
+            <p>Baca cara kerja gerbang, tabel kebenaran, dan contoh penerapannya dalam kode.</p>
+          </div>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="card" href="kursus/">
+          <span class="card-icon practice" aria-hidden="true">⌘</span>
+          <div>
+            <h3>Kelas praktik</h3>
+            <p>Ikuti tiga sesi praktik, rakit penjumlah biner, dan uji pemahaman lewat kuis.</p>
+          </div>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">Rujukan materi · <a href="https://codehs.com/tut/what-are-logic-gates">What Are Logic Gates? — CodeHS</a></footer>
+</body>
+</html>

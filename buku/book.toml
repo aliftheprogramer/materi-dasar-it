@@ -1,0 +1,12 @@
+[book]
+title = "Buku 1 · Gerbang Logika"
+language = "id"
+description = "Dasar gerbang logika, tabel kebenaran, dan penjumlahan biner."
+src = "src"
+
+[output.html]
+site-url = "./"
+input-404 = "404.md"
+
+[output.html.search]
+use-boolean-and = true
