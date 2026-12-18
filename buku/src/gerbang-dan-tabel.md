@@ -1,34 +1,32 @@
 # Gerbang dan tabel kebenaran
 
-Tabel kebenaran mencatat keluaran **Y** untuk setiap kombinasi masukan. Dengan dua bit masukan, **A** dan **B**, ada empat kemungkinan. NOT hanya membutuhkan satu masukan.
+Di sebuah studio, tanda **Siap Rekam** menyala kalau daya meja aktif dan mikrofon tersambung. Aturan itu bisa ditulis **A AND B**. Jika A dan B bernilai 1, keluaran bernilai 1. Jika salah satunya 0, tanda masih padam.
 
-## Gerbang dengan dua masukan
+**Di halaman ini** · [Aturan dasar](#aturan-dasar) · [Tabel gabungan](#tabel-gabungan)
 
-- **AND** menghasilkan 1 jika A dan B sama-sama 1.
-- **OR** menghasilkan 1 jika setidaknya satu masukan bernilai 1, termasuk ketika keduanya 1.
-- **XOR** menghasilkan 1 jika A dan B berbeda.
-- **NAND** membalik keluaran AND. Hasilnya 0 hanya pada pasangan 1 dan 1.
-- **NOR** membalik keluaran OR. Hasilnya 1 hanya pada pasangan 0 dan 0.
-- **XNOR** membalik keluaran XOR. Hasilnya 1 jika kedua masukan sama.
+## Aturan dasar
+
+- **AND** memerlukan dua masukan aktif. Ini sejalan dengan dua sakelar seri.
+- **OR** memerlukan setidaknya satu masukan aktif. Keluaran tetap 1 saat keduanya aktif.
+- **NOT** memakai satu masukan. NOT 0 menghasilkan 1 dan NOT 1 menghasilkan 0.
+- **XOR** memeriksa apakah dua masukan berbeda. Contohnya, dua sensor mendeteksi apakah benda sudah melewati salah satunya saja.
+
+**Coba dulu.** Gunakan A = 1 dan B = 1. Prediksi keluaran OR dan XOR, lalu ubah B ke 0 dan amati apa yang berubah. Pembeda keduanya tampak jelas pada pasangan 1 dan 1.
+
+<div class="lab" data-lab="gate"></div>
+<noscript><p>Aktifkan JavaScript untuk menggunakan simulasi.</p></noscript>
+
+## Tabel gabungan
+
+Mulailah dari kolom A dan B. Pilih satu baris, lalu baca hasil di kolom gerbang yang kamu cari.
 
 | A | B | AND | OR | XOR | NAND | NOR | XNOR |
-|---|---|:---:|:--:|:---:|:----:|:---:|:----:|
+|---|---|:---:|:--:|:---:|:----:|:---:|:---:|
 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 1 |
 | 0 | 1 | 0 | 1 | 1 | 1 | 0 | 0 |
 | 1 | 0 | 0 | 1 | 1 | 1 | 0 | 0 |
 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 1 |
 
-## NOT
+**NAND**, **NOR**, dan **XNOR** membalik keluaran AND, OR, dan XOR. Contohnya, AND pada pasangan 1 dan 1 bernilai 1, jadi NAND pada baris yang sama bernilai 0.
 
-NOT membalik bit yang diterimanya. Misalnya, sinyal yang menyatakan sebuah tempat parkir terisi bisa dibalik agar menyatakan tempat itu kosong.
-
-| A | NOT A |
-|---|:-----:|
-| 0 | 1 |
-| 1 | 0 |
-
-## Membaca satu baris
-
-Untuk A = 1 dan B = 1, OR menghasilkan 1 sebab syarat minimal satu masukan aktif sudah terpenuhi. Pada baris yang sama, XOR menghasilkan 0 karena kedua bit sama. Pasangan 1 dan 1 adalah cara cepat untuk membedakan perilaku keduanya.
-
-**Coba sendiri.** Prediksi hasil NAND untuk A = 1 dan B = 0. Ubah kedua bit dan cocokkan prediksimu di [simulator gerbang](../kursus/modul-01/simulasi.html).
+Lihat [praktik simulasi lanjutan](../kursus/modul-01/simulasi.html).

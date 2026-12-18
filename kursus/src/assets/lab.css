@@ -28,3 +28,76 @@
 .lab legend { font-weight: 650; }
 .lab-option { display: block; padding-block: .3em; cursor: pointer; }
 .lab-explanation { margin-block: .45em; }
+
+.lab-signal {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1.8em;
+  block-size: 1.8em;
+  background: var(--bg);
+  border: 1px solid var(--fg);
+  border-radius: 50%;
+  font-weight: 700;
+}
+.lab-signal[data-on="true"] {
+  background: #dfeeab;
+  border-color: #758649;
+  color: #252e1d;
+}
+.switch-paths, .adder-branches {
+  display: grid;
+  gap: .45em;
+  margin-block: .75em;
+}
+.switch-path, .adder-branch {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: .4em;
+  border: 1px solid var(--table-border-color);
+  border-radius: 6px;
+  background: var(--bg);
+  padding: .55em;
+}
+.switch-path .lab-signal { justify-self: center; }
+.switch-wiring {
+  display: flex;
+  justify-content: space-evenly;
+  position: relative;
+  isolation: isolate;
+  border-inline: 2px solid var(--fg);
+}
+.switch-wiring::before, .adder-branch > :not(:last-child)::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-inline: 0;
+  inset-block-start: 50%;
+  border-block-start: 2px solid var(--fg);
+}
+.switch-wiring[data-on="true"]::before { border-color: #739145; }
+.switch-wiring b, .adder-gate {
+  background: var(--bg);
+  border: 1px solid var(--table-border-color);
+  border-radius: 5px;
+  padding-inline: .4em;
+}
+.switch-branches { display: grid; gap: .35em; }
+.adder-gate { font-weight: 750; }
+.adder-branch { text-align: center; position: relative; isolation: isolate; }
+.adder-branch > :not(:last-child) { position: relative; }
+.adder-branch > :not(:last-child)::after { inset-inline: 100% auto; width: .4em; }
+.adder-output { display: flex; justify-content: center; align-items: center; gap: .25em; flex-wrap: wrap; }
+.lab .adder-table { table-layout: fixed; margin-inline: 0; }
+.lab .adder-table :is(th, td) { padding: .3em .1em; text-align: center; }
+.adder-table th:first-child { width: 23%; overflow-wrap: anywhere; }
+.lab .adder-table button[data-input] { padding: 0; width: 100%; max-width: 4em; }
+.adder-presets { margin-block-start: .85em; }
+@media (max-width: 480px) {
+  .lab:has(.adder-table) { padding-inline: .45em; }
+  .adder-table th:first-child { font-size: .82em; }
+}
+
+@media print {
+  .lab { break-inside: avoid; }
+}

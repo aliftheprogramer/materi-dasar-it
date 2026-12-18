@@ -7,6 +7,8 @@ src = "src"
 [output.html]
 site-url = "./"
 input-404 = "404.md"
+additional-css = ["src/assets/lab.css", "src/assets/book.css"]
+additional-js = ["src/assets/lab.js", "src/assets/book.js"]
 
 [output.html.search]
 use-boolean-and = true

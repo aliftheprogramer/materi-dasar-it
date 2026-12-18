@@ -1,0 +1,1 @@
+../../../kursus/src/assets/lab.js

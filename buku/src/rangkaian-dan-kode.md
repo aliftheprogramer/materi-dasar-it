@@ -1,25 +1,26 @@
 # Rangkaian dan kode Python
 
-Keluaran satu gerbang bisa menjadi masukan bagi gerbang berikutnya. Misalnya, kipas dinyalakan ketika ruangan panas atau lembap, selama sakelar utama aktif. Hubungkan keluaran OR dari sensor panas dan lembap ke AND, lalu gunakan sakelar utama sebagai masukan AND yang lain. Kalau sakelar utama 0, AND menghasilkan 0 untuk setiap kondisi sensor.
+Logika yang sama juga dipakai ketika program mengambil keputusan. Misalnya, kipas menyala jika ruangan panas **atau** lembap, selama sakelar utama aktif.
 
-## Penjumlah dua bit
+```python
+panas = False
+lembap = True
+sakelar_aktif = True
 
-Ketika menjumlahkan 1 + 1 dalam biner, hasilnya **10₂**. Angka paling kanan adalah bit **jumlah** (*sum*), sedangkan 1 di kiri adalah bit **simpanan** (*carry*).
+kipas_menyala = (panas or lembap) and sakelar_aktif
+print(kipas_menyala)
+```
 
-Rangkaian penjumlah dua bit, atau *half adder*, memakai XOR untuk menghitung bit jumlah dan AND untuk menghitung bit simpanan. Kedua gerbang menerima A dan B yang sama.
+<details>
+<summary>Cek hasil</summary>
+<p><code>True</code>. Karena ruangan lembap, hasil <code>panas or lembap</code> adalah <code>True</code>. Sakelar utama juga aktif, jadi syarat <code>and</code> terpenuhi.</p>
+</details>
 
-| A | B | Jumlah | Simpanan | Hasil biner |
-|---|---|:------:|:--------:|:-----------:|
-| 0 | 0 | 0 | 0 | 00 |
-| 0 | 1 | 1 | 0 | 01 |
-| 1 | 0 | 1 | 0 | 01 |
-| 1 | 1 | 0 | 1 | 10 |
+## Operasi pada bit
 
-Untuk menjumlahkan lebih dari satu kolom, setiap kolom setelah kolom pertama perlu menerima simpanan dari kolom di kanannya. Rangkaian yang menjumlahkan A, B, dan bit simpanan masuk disebut *full adder*.
+Untuk dua nilai Boolean, Python menyediakan `and`, `or`, dan `not`. Untuk menghitung langsung pada bit bilangan bulat, gunakan `&` (AND), `|` (OR), dan `^` (XOR).
 
-## Logika dalam Python
-
-Operator `and`, `or`, dan `not` dapat menggabungkan nilai Boolean `True` dan `False`. Untuk operasi pada bit bilangan bulat, Python menyediakan `&` (AND), `|` (OR), dan `^` (XOR). Fungsi berikut mengembalikan hasil dengan simpanan di kiri.
+Cocokkan fungsi berikut dengan dua cabang di [lab penjumlah setengah](penjumlah-setengah.md). Masukannya masing-masing satu bit.
 
 ```python
 def penjumlah_dua_bit(a, b):
@@ -27,8 +28,22 @@ def penjumlah_dua_bit(a, b):
     simpanan = a & b
     return f"{simpanan}{jumlah}"
 
-print(penjumlah_dua_bit(0, 1))  # 01
-print(penjumlah_dua_bit(1, 1))  # 10
+for a, b in [(0, 0), (0, 1), (1, 0), (1, 1)]:
+    print(a, "+", b, "=", penjumlah_dua_bit(a, b))
 ```
 
-**Coba sendiri.** Prediksi hasil untuk A = 1 dan B = 0, lalu periksa di [lab penjumlah biner](../kursus/modul-01/penjumlah.html).
+<details>
+<summary>Tampilkan keluaran</summary>
+
+```text
+0 + 0 = 00
+0 + 1 = 01
+1 + 0 = 01
+1 + 1 = 10
+```
+
+</details>
+
+**Cek pemahaman.** Kenapa fungsi menulis simpanan sebelum jumlah? Lihat di mana posisi nilai 2 dan nilai 1 pada [tabel penjumlah empat bit](penjumlah-empat-bit.md#simpanan-antarkolom).
+
+[Lanjut ke kuis kelas](../kursus/modul-01/kuis.html) · [Kembali ke daftar isi](index.md)

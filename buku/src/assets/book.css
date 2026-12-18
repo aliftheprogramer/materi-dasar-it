@@ -1,0 +1,35 @@
+#mdbook-sidebar .active[aria-current="page"] {
+  border-inline-start: 3px solid currentColor;
+  padding-inline-start: .45em;
+  font-weight: 700;
+}
+#mdbook-sidebar-toggle:focus-visible { outline: 2px solid var(--links); }
+.content main > h2 { margin-block-start: 2em; }
+.content main > :is(h1, h2, h3) { scroll-margin-top: calc(var(--menu-bar-height) + 12px); }
+
+@media screen {
+  #mdbook-menu-bar {
+    position: sticky;
+    top: 0 !important;
+    border-block-end-color: var(--table-border-color);
+  }
+}
+
+@media screen and (max-width: 899px) {
+  #mdbook-sidebar-toggle-anchor:checked ~ .page-wrapper {
+    margin-inline-start: 0;
+    transform: none;
+  }
+  #mdbook-sidebar {
+    top: var(--menu-bar-height);
+    z-index: 102;
+    box-shadow: 3px 0 15px #0002;
+  }
+  #mdbook-sidebar-resize-handle { display: none; }
+  #mdbook-menu-bar .menu-title {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
