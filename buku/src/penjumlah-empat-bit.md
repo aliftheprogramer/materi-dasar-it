@@ -36,13 +36,33 @@ simpanan keluar  = (A AND B) OR (jumlah sementara AND simpanan masuk)
 
 Empat penjumlah penuh bekerja pada kolom bernilai **1, 2, 4, dan 8**. Kolom bernilai 1 berada di kanan dan mulai dengan simpanan masuk 0. Simpanan keluarnya diterima oleh kolom bernilai 2, lalu proses berlanjut sampai kolom bernilai 8.
 
-**Coba dulu.** Atur kedua masukan ke 1 dan cari kolom yang menerima simpanan. Lanjutkan dengan 15 + 1 untuk melihat simpanan melewati seluruh rangkaian.
+Untuk menghitung `0111₂ + 0001₂` (7 + 1), mulai dari bit paling kanan. Jika total satu kolom adalah 2, tulis bit jumlah `0` dan teruskan simpanan `1` ke kolom berikutnya.
 
-<div class="lab" data-lab="fourBitAdder"></div>
-<noscript><p>Aktifkan JavaScript untuk menggunakan simulasi.</p></noscript>
+| Nilai posisi | A | B | Simpanan masuk | Bit jumlah | Simpanan keluar |
+|---:|:-:|:-:|:---:|:---:|:---:|
+| 1 | 1 | 1 | 0 | 0 | 1 |
+| 2 | 1 | 0 | 1 | 0 | 1 |
+| 4 | 1 | 0 | 1 | 0 | 1 |
+| 8 | 0 | 0 | 1 | 1 | 0 |
+
+Di kolom bernilai 8, simpanan masuk `1` bertemu dua bit `0`, jadi total kolom itu `1` dan simpanan keluar `0`. Susun bit jumlah dari posisi 8 ke posisi 1 untuk membaca hasil **1000₂ = 8**.
 
 ## Luapan
 
 Bilangan empat bit **tanpa tanda** dapat menyimpan 0 sampai 15. Untuk **1111₂ + 0001₂**, simpanan akhirnya 1 dan empat posisi hasilnya 0000. Rangkaian lengkap menghasilkan **10000₂ = 16**. Jika penyimpanan hanya menyediakan empat bit, bit teratas terbuang dan hanya 0000 yang tersimpan. Itulah **luapan** (*overflow*) untuk penjumlahan tanpa tanda.
 
-**Cek pemahaman.** Bandingkan 7 + 1 dengan 15 + 1. Keduanya mengirim simpanan ke kiri beberapa kali. Pada pasangan mana hasilnya memerlukan posisi bernilai 16?
+Pada 15 + 1, tiga kolom pertama bekerja seperti pada 7 + 1. Perbedaannya ada di kolom bernilai 8. Bit A di kolom itu sekarang `1`, jadi `1 + 0 + 1` menghasilkan bit jumlah `0` dan simpanan keluar `1` ke posisi bernilai 16.
+
+## Simulasi
+
+Pilih contoh **7 + 1** dan ikuti simpanan dari posisi 1 sampai 8. Lalu pilih **15 + 1** dan bandingkan bit jumlah serta simpanan keluar di posisi 8.
+
+<div class="lab" data-lab="fourBitAdder"></div>
+<noscript><p>Aktifkan JavaScript untuk menggunakan simulasi.</p></noscript>
+
+**Cek pemahaman.** Apakah munculnya simpanan di posisi bernilai 2 berarti penjumlahan empat bit sudah mengalami luapan?
+
+<details>
+<summary>Lihat pembahasan</summary>
+<p>Simpanan bisa diteruskan di antara posisi yang tersedia, seperti pada 7 + 1. Luapan terjadi ketika simpanan keluar dari posisi 8 menuju posisi 16, di luar empat bit yang tersedia.</p>
+</details>

@@ -4,7 +4,9 @@
 
 Bagaimana komputer tahu kapan harus menyalakan lampu, membunyikan alarm, atau membawa angka ke kolom berikutnya saat menjumlahkan? Di tingkat rangkaian, semua itu bisa dimulai dari dua keadaan yang kita tulis sebagai **0** dan **1**.
 
-Buku ini mengajak kamu menelusuri perubahan itu dari sakelar sampai penjumlah empat bit. Untuk setiap percobaan, coba tebak keluaran dulu, ubah masukan, lalu periksa alasan di balik hasilnya. Kamu cukup bisa membedakan 0 dan 1 untuk mulai.
+Buku ini mengajak kamu menelusuri perubahan itu dari sakelar sampai penjumlah empat bit. Kamu akan belajar membaca masukan `A` dan `B` serta keluaran `Y`, mencari hasil setiap gerbang dari tabel kebenaran, dan mengikuti hasil satu gerbang saat dipakai oleh gerbang lain. Di akhir, kamu bisa menjelaskan kapan penjumlahan biner membawa simpanan ke kolom berikutnya.
+
+Baca contoh yang sudah dibahas sebelum membuka simulator. Saat mencoba masukan baru, tebak dulu hasilnya lalu cocokkan dengan aturan yang baru kamu pelajari.
 
 ## Peta bab
 
