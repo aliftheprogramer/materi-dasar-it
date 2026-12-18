@@ -2,7 +2,9 @@
 
 **10 menit** · Setelah sesi ini, kamu bisa mencari keluaran gerbang dari tabel kebenaran.
 
-Pada AND, masukan A dan B harus sama-sama aktif untuk menghasilkan 1. Pilih AND dan coba empat pasangan input. Saat kamu mengubah sebuah bit, baris yang sesuai ikut ditandai.
+Saat A dan B sama-sama `1`, AND dan OR menghasilkan `1`. AND memerlukan kedua masukan aktif dan OR memerlukan setidaknya satu. XOR menghasilkan `0` karena XOR memerlukan tepat satu masukan aktif. [Baca penjelasan dan tabel lengkap untuk ketujuh gerbang](../../buku/gerbang-dan-tabel.html).
+
+Pilih AND dan coba empat pasangan masukan. Saat kamu mengubah sebuah bit, baris yang sesuai ikut ditandai.
 
 <div class="lab" data-lab="gate"></div>
 <noscript><p>Aktifkan JavaScript untuk memakai simulator. Kamu juga bisa mengerjakan latihan dengan tabel di buku referensi.</p></noscript>
