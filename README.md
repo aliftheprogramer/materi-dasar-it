@@ -1,6 +1,6 @@
 # Materi Pengantar Sistem Informasi
 
-Kumpulan materi belajar berbahasa Indonesia. Buku 1, **Gerbang Logika**, dilengkapi kelas pemula dan simulator yang berjalan di browser. Materi buku pertama merujuk pada [What Are Logic Gates? — CodeHS](https://codehs.com/tut/what-are-logic-gates).
+Kumpulan materi belajar berbahasa Indonesia. Buku 1, **Gerbang Logika**, dilengkapi kelas pemula, simulator, dan presentasi interaktif di rute `/presentasi/`. Materi buku pertama merujuk pada [What Are Logic Gates? — CodeHS](https://codehs.com/tut/what-are-logic-gates).
 
 ## Build dengan Docker
 
@@ -32,4 +32,4 @@ URL port yang sudah diterbitkan tetap menuju port 8080 setelah container diganti
 
 Di laptop, `bash situs.sh` tetap menjalankan pratinjau lokal di [localhost:8000](http://localhost:8000).
 
-Folder `halaman-depan/`, `buku/src/`, dan `kursus/src/` berisi sumber. Folder `situs/` adalah hasil build lokal dan diabaikan Git.
+Folder `halaman-depan/`, `buku/src/`, `kursus/src/`, dan `presentasi/` berisi sumber. Folder `situs/` adalah hasil build lokal dan diabaikan Git.

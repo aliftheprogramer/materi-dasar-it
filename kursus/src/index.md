@@ -1,6 +1,6 @@
 # Kelas Gerbang Logika
 
-[Materi Pengantar Sistem Informasi](../)
+[Materi Pengantar Sistem Informasi](../) · [Presentasi](../presentasi/)
 
 ## 1. Teori Gerbang Logika
 

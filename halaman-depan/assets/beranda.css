@@ -68,11 +68,12 @@ h1 em { color: var(--lime); font-style: normal; }
 .board-foot code { color: var(--lime); font: .79rem var(--mono); white-space: nowrap; }
 .paths { padding: 31px 0 35px; }
 .paths h2 { margin: 0 0 15px; font-size: 1.55rem; letter-spacing: -.035em; }
-.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .card { display: grid; grid-template-columns: auto 1fr auto; align-items: start; gap: 13px; padding: 19px; border: 1px solid var(--rule); background: #fdfcf8; border-radius: 9px; text-decoration: none; }
 .card:hover { border-color: #82975c; background: #fcfdf3; }
 .card-icon { display: grid; place-items: center; width: 39px; aspect-ratio: 1; background: #eae6d6; color: #443c2b; border-radius: 6px; font-size: 1.35rem; }
 .card-icon.practice { background: #e5efc3; color: #2b471b; }
+.card-icon.slides { background: #dfece3; color: #2b513a; }
 .card h3 { margin: 0; font-size: 1.05rem; }
 .card p { margin: 3px 0 0; color: #535b4f; font-size: .87rem; }
 .arrow { color: #546c32; }
@@ -81,14 +82,14 @@ footer { border-top: 1px solid var(--rule); padding: 17px 0 25px; color: #505c4e
   .wrap { width: min(700px, calc(100% - 44px)); }
   .hero-grid { grid-template-columns: 1fr; gap: 31px; padding-block: 43px; }
   .board { max-width: 580px; }
+  .cards { grid-template-columns: 1fr; }
 }
 @media (max-width: 540px) {
   .wrap { width: calc(100% - 32px); }
   .wide { display: none; }
-  .bar nav { gap: 17px; }
+  .bar nav { gap: 10px; }
   .bar { min-height: 58px; }
   .brand { font-size: .9rem; }
-  .cards { grid-template-columns: 1fr; }
   .schematic { min-height: 214px; padding-inline: 5%; }
   .board-head, .board-foot { padding-inline: 11px; }
 }

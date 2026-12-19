@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Presentasi interaktif Gerbang Logika, dari sakelar dan tabel kebenaran sampai penjumlah biner dan Python.">
+  <title>Presentasi Gerbang Logika · Materi Pengantar Sistem Informasi</title>
+  <link rel="stylesheet" href="../kursus/assets/lab.css">
+  <link rel="stylesheet" href="presentasi.css">
+  <script src="../kursus/assets/lab.js" defer></script>
+  <script src="presentasi.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="frame masthead">
+      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span><span>Materi Pengantar <br>Sistem Informasi</span></a>
+      <nav aria-label="Navigasi utama">
+        <a href="../buku/">Buku</a>
+        <a href="../kursus/">Kelas</a>
+        <a href="./" aria-current="page">Presentasi</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="frame">
+    <div class="deck-heading">
+      <div>
+        <p>Presentasi / Buku 1</p>
+        <h1>Gerbang Logika</h1>
+      </div>
+      <button class="control fullscreen" type="button" data-fullscreen hidden><span aria-hidden="true">⛶</span> <span data-fullscreen-label>Layar penuh</span></button>
+    </div>
+
+    <div class="deck-layout">
+      <div class="player" data-player>
+        <div class="stage" data-stage>
+          <section class="slide cover" id="mulai" aria-labelledby="judul-mulai">
+            <div class="cover-copy">
+              <p class="topic"><span></span> Pengantar logika digital</p>
+              <h2 id="judul-mulai" tabindex="-1">Gerbang<br>Logika<span>.</span></h2>
+              <p class="cover-lead">Dari sakelar sederhana sampai rangkaian yang bisa menjumlahkan bilangan biner.</p>
+              <button class="control start" type="button" data-start hidden>Mulai presentasi <span aria-hidden="true">→</span></button>
+            </div>
+            <figure class="cover-figure">
+              <div class="figure-label"><span>Gerbang AND</span><span>Masukan → keluaran</span></div>
+              <div class="cover-diagram" aria-hidden="true">
+                <div class="cover-pin cover-a"><small>A</small><b>1</b></div>
+                <div class="cover-pin cover-b"><small>B</small><b>0</b></div>
+                <span class="trace trace-a"></span>
+                <span class="trace trace-b"></span>
+                <strong class="and-gate">AND</strong>
+                <span class="trace trace-y"></span>
+                <div class="cover-pin cover-y"><small>Y</small><b>0</b></div>
+              </div>
+              <figcaption><code>1 AND 0 = 0</code><span>Kedua masukan harus bernilai 1.</span></figcaption>
+            </figure>
+          </section>
+
+          <section class="slide" id="sakelar" aria-labelledby="judul-sakelar">
+            <header class="slide-heading">
+              <p class="topic"><span></span> Dasar rangkaian</p>
+              <h2 id="judul-sakelar" tabindex="-1">Dari sakelar ke bit</h2>
+            </header>
+            <div class="split">
+              <div>
+                <p>Transistor dapat berperan sebagai sakelar elektronik yang dikendalikan oleh sinyal.</p>
+                <p>Dalam rangkaian digital, tegangan rendah mewakili <strong>0</strong> dan tegangan tinggi mewakili <strong>1</strong>.</p>
+                <p class="prompt">Coba tutup A saja. Lampu mana yang menyala?</p>
+              </div>
+              <div class="visual">
+                <div class="lab" data-lab="switches"></div>
+                <p><strong>Seri</strong> perlu kedua sakelar tertutup. <strong>Paralel</strong> cukup satu cabang tersambung.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="slide" id="tabel-kebenaran" aria-labelledby="judul-tabel">
+            <header class="slide-heading">
+              <p class="topic"><span></span> Aturan gerbang</p>
+              <h2 id="judul-tabel" tabindex="-1">Baca tabel kebenaran</h2>
+            </header>
+            <div class="split">
+              <div>
+                <p>Tabel kebenaran mencatat keluaran <strong>Y</strong> untuk setiap kombinasi masukan.</p>
+                <dl class="rule-list">
+                  <div><dt>AND</dt><dd>Kedua masukan bernilai 1.</dd></div>
+                  <div><dt>OR</dt><dd>Setidaknya satu masukan bernilai 1.</dd></div>
+                  <div><dt>XOR</dt><dd>Kedua masukan berbeda.</dd></div>
+                </dl>
+                <p class="prompt">Atur A dan B ke 1. Bandingkan OR dan XOR.</p>
+              </div>
+              <div class="visual"><div class="lab" data-lab="gate"></div></div>
+            </div>
+          </section>
+
+          <section class="slide" id="pembalik" aria-labelledby="judul-pembalik">
+            <header class="slide-heading">
+              <p class="topic"><span></span> Aturan gerbang</p>
+              <h2 id="judul-pembalik" tabindex="-1">Balik keluarannya</h2>
+            </header>
+            <div class="split">
+              <div>
+                <p><strong>NOT</strong> menerima satu bit dan membalik nilainya.</p>
+                <div class="bit-flip" aria-label="Nol menjadi satu, satu menjadi nol"><code>0 → 1</code><code>1 → 0</code></div>
+                <p>Tambahkan pembalikan di akhir gerbang dua masukan untuk membentuk tiga aturan lain.</p>
+              </div>
+              <div class="visual">
+                <table class="truth-table">
+                  <caption>Pembanding untuk A = 1 dan B = 1</caption>
+                  <thead><tr><th scope="col">Aturan</th><th scope="col">Hasil awal</th><th scope="col">Dibalik</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">NAND</th><td>AND = 1</td><td>0</td></tr>
+                    <tr><th scope="row">NOR</th><td>OR = 1</td><td>0</td></tr>
+                    <tr><th scope="row">XNOR</th><td>XOR = 0</td><td>1</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section class="slide" id="rangkaian" aria-labelledby="judul-rangkaian">
+            <header class="slide-heading">
+              <p class="topic"><span></span> Rangkaian</p>
+              <h2 id="judul-rangkaian" tabindex="-1">Dua gerbang, satu keputusan</h2>
+            </header>
+            <p>Penyiram menyala saat minimal satu bedeng kering dan jadwal aktif.</p>
+            <div class="flow" aria-label="Contoh rangkaian penyiram">
+              <div>
+                <p class="flow-label">Cek sensor</p>
+                <p><code>T = A OR B</code></p>
+                <p><code>1 OR 0 = <strong>1</strong></code></p>
+              </div>
+              <span aria-hidden="true">→</span>
+              <div>
+                <p class="flow-label">Cek jadwal</p>
+                <p><code>Y = T AND Jadwal</code></p>
+                <p><code>1 AND 0 = <strong>0</strong></code></p>
+              </div>
+            </div>
+            <details class="reveal">
+              <summary>Kalau jadwal berubah ke 1, apa yang terjadi?</summary>
+              <p><code>T</code> tetap 1. Sekarang <code>Y = 1 AND 1 = 1</code>, jadi penyiram menyala.</p>
+            </details>
+          </section>
+
+          <section class="slide" id="penjumlah-setengah" aria-labelledby="judul-setengah">
+            <header class="slide-heading">
+              <p class="topic"><span></span> Penjumlahan biner</p>
+              <h2 id="judul-setengah" tabindex="-1">Penjumlah setengah</h2>
+            </header>
+            <div class="split">
+              <div>
+                <p>Dua bit masuk. Rangkaian menghasilkan <strong>bit jumlah</strong> di kanan dan <strong>bit simpanan</strong> di kiri.</p>
+                <dl class="rule-list">
+                  <div><dt>XOR</dt><dd>Menghitung bit jumlah.</dd></div>
+                  <div><dt>AND</dt><dd>Menghitung bit simpanan.</dd></div>
+                </dl>
+                <p class="prompt">Coba <code>1 + 1</code>. Dari mana angka <code>10₂</code> berasal?</p>
+              </div>
+              <div class="visual"><div class="lab" data-lab="halfAdder"></div></div>
+            </div>
+          </section>
+
+          <section class="slide" id="penjumlah-penuh" aria-labelledby="judul-penuh">
+            <header class="slide-heading">
+              <p class="topic"><span></span> Penjumlahan biner</p>
+              <h2 id="judul-penuh" tabindex="-1">Penjumlah penuh</h2>
+            </header>
+            <div class="split">
+              <div>
+                <p>Setiap kolom membaca <strong>A</strong>, <strong>B</strong>, dan satu bit <strong>simpanan masuk</strong> dari kolom di kanan.</p>
+                <p>Penjumlah penuh memakai dua penjumlah setengah. Gerbang OR menggabungkan kedua simpanan keluarnya.</p>
+              </div>
+              <div class="visual example">
+                <p>A = 1, B = 0, simpanan masuk = 1</p>
+                <ol>
+                  <li><code>1 + 0</code> menghasilkan jumlah <strong>1</strong> dan simpanan <strong>0</strong>.</li>
+                  <li>Tambahkan simpanan masuk. <code>1 + 1</code> menghasilkan jumlah <strong>0</strong> dan simpanan <strong>1</strong>.</li>
+                  <li>Gabungkan kedua simpanan. <code>0 OR 1 = 1</code>.</li>
+                </ol>
+                <p class="prompt">Tulis 0, teruskan 1 ke kiri.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="slide" id="empat-bit" aria-labelledby="judul-empat">
+            <header class="slide-heading">
+              <p class="topic"><span></span> Penjumlahan biner</p>
+              <h2 id="judul-empat" tabindex="-1">Simpanan dan luapan</h2>
+            </header>
+            <div class="split adder-split">
+              <div>
+                <p>Mulai dari posisi <strong>1</strong>, lalu ikuti simpanan ke posisi 2, 4, dan 8.</p>
+                <p><strong>7 + 1</strong> menghasilkan <code>1000₂</code>. Hasilnya muat dalam empat bit.</p>
+                <p><strong>15 + 1</strong> menghasilkan <code>10000₂</code>. Bit kelima menandakan luapan pada penjumlahan empat bit tanpa tanda.</p>
+              </div>
+              <div class="visual"><div class="lab" data-lab="fourBitAdder"></div></div>
+            </div>
+          </section>
+
+          <section class="slide" id="python" aria-labelledby="judul-python">
+            <header class="slide-heading">
+              <p class="topic"><span></span> Rangkaian dalam kode</p>
+              <h2 id="judul-python" tabindex="-1">Dari gerbang ke Python</h2>
+            </header>
+            <div class="split">
+              <div>
+                <p>Python memakai <code>and</code>, <code>or</code>, dan <code>not</code> untuk kondisi Boolean.</p>
+                <p>Pada bit bilangan bulat, <code>&amp;</code> adalah AND, <code>|</code> adalah OR, dan <code>^</code> adalah XOR.</p>
+                <p class="prompt">Hasil ditulis dari simpanan ke jumlah.</p>
+              </div>
+              <figure class="code-sample">
+                <figcaption>Penjumlah setengah</figcaption>
+                <pre><code><span>def</span> jumlahkan(a, b):
+    jumlah = a ^ b
+    simpanan = a &amp; b
+    <span>return</span> f"{simpanan}{jumlah}"
+
+print(jumlahkan(1, 1))  <em># 10</em></code></pre>
+              </figure>
+            </div>
+          </section>
+
+          <section class="slide" id="cek-pemahaman" aria-labelledby="judul-cek">
+            <header class="slide-heading">
+              <p class="topic"><span></span> Diskusi kelas</p>
+              <h2 id="judul-cek" tabindex="-1">Cek pemahaman</h2>
+            </header>
+            <div class="questions">
+              <details class="reveal">
+                <summary>Untuk masukan 1 dan 1, apa hasil OR dan XOR?</summary>
+                <p>OR menghasilkan 1 karena minimal satu masukan bernilai 1. XOR menghasilkan 0 karena kedua masukan sama.</p>
+              </details>
+              <details class="reveal">
+                <summary>Jika OR menerima 0 dan 0, lalu hasilnya dibalik, berapa Y?</summary>
+                <p>OR menghasilkan 0. NOT membaliknya menjadi 1. Gabungan aturan ini disebut NOR.</p>
+              </details>
+              <details class="reveal">
+                <summary>Kapan terjadi luapan pada penjumlahan empat bit tanpa tanda?</summary>
+                <p>Saat ada simpanan keluar dari posisi 8 ke posisi 16, seperti pada 15 + 1.</p>
+              </details>
+            </div>
+            <div class="slide-links"><a class="control primary" href="../kursus/modul-01/kuis.html">Kerjakan kuis</a><a class="control" href="../buku/">Buka buku</a></div>
+          </section>
+        </div>
+
+        <div class="toolbar" data-toolbar hidden>
+          <div class="progress" aria-hidden="true"><span data-progress></span></div>
+          <span class="count" role="status" data-count></span>
+          <button type="button" class="control fullscreen-exit" data-fullscreen-exit>Keluar layar penuh</button>
+          <div class="step-buttons">
+            <button type="button" class="control" data-prev><span aria-hidden="true">←</span> Kembali</button>
+            <button type="button" class="control primary" data-next>Lanjut <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="outline">
+        <nav aria-labelledby="judul-daftar">
+          <h2 id="judul-daftar">Daftar slide</h2>
+          <ol>
+            <li><a href="#mulai">Gerbang Logika</a></li>
+            <li><a href="#sakelar">Dari sakelar ke bit</a></li>
+            <li><a href="#tabel-kebenaran">Baca tabel kebenaran</a></li>
+            <li><a href="#pembalik">Balik keluarannya</a></li>
+            <li><a href="#rangkaian">Dua gerbang, satu keputusan</a></li>
+            <li><a href="#penjumlah-setengah">Penjumlah setengah</a></li>
+            <li><a href="#penjumlah-penuh">Penjumlah penuh</a></li>
+            <li><a href="#empat-bit">Simpanan dan luapan</a></li>
+            <li><a href="#python">Dari gerbang ke Python</a></li>
+            <li><a href="#cek-pemahaman">Cek pemahaman</a></li>
+          </ol>
+        </nav>
+        <p class="keyboard" data-keyboard hidden><kbd>←</kbd> <kbd>→</kbd> Pindah slide</p>
+      </aside>
+    </div>
+
+    <noscript><p>Semua slide ditampilkan. Aktifkan JavaScript untuk navigasi presentasi dan simulasi.</p></noscript>
+    <footer>Materi diadaptasi dari <a href="../buku/">Buku Gerbang Logika</a> dan <a href="../kursus/">Kelas Gerbang Logika</a>.</footer>
+  </main>
+</body>
+</html>

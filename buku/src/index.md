@@ -1,6 +1,6 @@
 # Pengantar logika digital
 
-[Materi Pengantar Sistem Informasi](../) · [Kelas praktik](../kursus/)
+[Materi Pengantar Sistem Informasi](../) · [Kelas praktik](../kursus/) · [Presentasi](../presentasi/)
 
 Bagaimana komputer tahu kapan harus menyalakan lampu, membunyikan alarm, atau membawa angka ke kolom berikutnya saat menjumlahkan? Di tingkat rangkaian, semua itu bisa dimulai dari dua keadaan yang kita tulis sebagai **0** dan **1**.
 

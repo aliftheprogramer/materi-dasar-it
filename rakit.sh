@@ -21,6 +21,7 @@ trap 'rm -rf -- "$stage"' EXIT
 mkdir "$stage/situs"
 cp -- "$root/halaman-depan/index.html" "$stage/situs/index.html"
 cp -R -- "$root/halaman-depan/assets" "$stage/situs/assets"
+cp -R -- "$root/presentasi" "$stage/situs/presentasi"
 mdbook build "$root/buku" --dest-dir "$stage/situs/buku"
 mdbook build "$root/kursus" --dest-dir "$stage/situs/kursus"
 touch "$stage/situs/.nojekyll" "$stage/situs/$marker"
