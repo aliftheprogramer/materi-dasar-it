@@ -6,7 +6,7 @@ Rumah kaca memiliki dua sensor kebutuhan air. Penyiram harus aktif jika bedeng A
 
 ## Tugas
 
-Pilih aturan gerbang untuk menggabungkan sensor, lalu pilih aturan yang memeriksa sinyal jadwal. Uji rangkaian dengan mengganti setiap bit.
+Pilih aturan gerbang untuk menggabungkan sensor, lalu pilih aturan yang memeriksa sinyal jadwal. Diagram di bawah menunjukkan dua gerbang: keluaran gerbang sensor (`T`) menjadi masukan gerbang akhir. Uji rangkaian dengan mengganti setiap bit dan lihat kabel mana yang menyala.
 
 <div class="lab" data-lab="circuit"></div>
 <noscript><p>Jika JavaScript dinonaktifkan, gambar susunan gerbang di kertas dan telusuri keluaran setiap gerbang memakai tabel kebenaran.</p></noscript>

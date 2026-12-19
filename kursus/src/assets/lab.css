@@ -18,7 +18,7 @@
 }
 .lab button { cursor: pointer; }
 .lab button[data-input] { min-width: 44px; font-weight: 700; }
-.lab button[aria-pressed="true"], .lab .active td, .lab .lab-check { background: #dfeeab; color: #252e1d; }
+.lab button[aria-pressed="true"], .lab .lab-check { background: #dfeeab; color: #252e1d; }
 .lab button:focus-visible, .lab select:focus-visible, .lab input:focus-visible { outline: 2px solid var(--links); outline-offset: 3px; }
 .lab caption { margin-block: .5em; font-weight: 650; }
 .lab table { width: 100%; }
@@ -101,3 +101,27 @@
 @media print {
   .lab { break-inside: avoid; }
 }
+
+.lab tr.active td { box-shadow: inset 0 2px 0 var(--links), inset 0 -2px 0 var(--links); font-weight: 700; }
+.lab tr.active td:first-child { box-shadow: inset 2px 2px 0 var(--links), inset 0 -2px 0 var(--links); }
+.lab tr.active td:last-child { box-shadow: inset -2px 2px 0 var(--links), inset 0 -2px 0 var(--links); }
+.lab td.y[data-on="true"] { background: #dfeeab; color: #252e1d; font-weight: 700; }
+
+.gate-diagram { display: flex; flex-wrap: wrap; align-items: center; gap: .5em 1.2em; margin-block: .6em; }
+.gate-svg { max-width: 100%; height: auto; overflow: visible; color: var(--fg); }
+.gate-svg text { fill: currentColor; font: 600 11px sans-serif; }
+.gate-svg .gate-body { fill: var(--bg); stroke: currentColor; stroke-width: 2.5; }
+.gate-svg .gate-line { fill: none; stroke: currentColor; stroke-width: 2.5; }
+.gate-svg .w { stroke: currentColor; stroke-width: 2.5; opacity: .45; }
+.gate-svg .w[data-on="true"] { stroke: #7fd18a; opacity: 1; }
+.symbol-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1em; }
+.symbol-card { margin: 0; padding: .6em .8em; border: 1px solid var(--table-border-color); border-radius: 8px; }
+.symbol-card figcaption { font-size: 1.1em; }
+.symbol-card p { margin-block: .4em; font-size: .92em; }
+.lab .mini-table { width: auto; margin: .4em 0 0; }
+.lab .mini-table th, .lab .mini-table td { text-align: center; padding: .15em .8em; }
+
+.gate-svg .dot { fill: currentColor; opacity: .45; }
+.gate-svg .dot[data-on="true"] { fill: #7fd18a; opacity: 1; }
+.lab-explain { margin-block: .3em .8em; }
+.lab-signals { margin-block: .4em; font-weight: 600; }

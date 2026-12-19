@@ -6,6 +6,8 @@ Gerbang logika menerima satu atau lebih bit dan menghasilkan satu bit keluaran d
 A, B → gerbang → Y
 ```
 
+Setiap gerbang punya simbol diagram. Lingkaran kecil di ujung keluaran berarti hasilnya dibalik.
+
 **Gerbang** · [AND](#and) · [OR](#or) · [NOT](#not) · [XOR](#xor) · [NAND](#nand) · [NOR](#nor) · [XNOR](#xnor)
 
 **Di halaman ini** · [Cara membaca tabel](#cara-membaca-tabel-kebenaran) · [Tabel gabungan](#tabel-gabungan) · [Simulasi](#simulasi)
@@ -18,11 +20,15 @@ Ambil baris `10` pada [tabel gabungan](#tabel-gabungan). Baris itu berarti `A = 
 
 ## AND
 
+<div class="lab" data-lab="symbol" data-gate="AND"></div>
+
 **AND** berarti *dan*. Keluaran bernilai `1` hanya jika kedua masukan aktif. Aturan ini sama seperti [dua sakelar seri](sakelar-dan-transistor.md#dua-jalur-untuk-dua-aturan).
 
 Misalkan `A = 1` berarti bedeng kering dan `B = 1` berarti jadwal penyiraman aktif. Penyiram hanya menyala saat kedua syarat terpenuhi. Jika bedeng kering tetapi jadwal mati, `1 AND 0 = 0`. Jika jadwal juga aktif, `1 AND 1 = 1`.
 
 ## OR
+
+<div class="lab" data-lab="symbol" data-gate="OR"></div>
 
 **OR** berarti *atau* dalam arti setidaknya satu masukan aktif. Jika kedua masukan aktif, syaratnya tetap terpenuhi. Aturan ini bisa diperagakan dengan [dua sakelar paralel](sakelar-dan-transistor.md#dua-jalur-untuk-dua-aturan).
 
@@ -30,16 +36,15 @@ Sekarang A dan B adalah dua sensor. Masing-masing memberi `1` ketika bedengnya k
 
 ## NOT
 
+<div class="lab" data-lab="symbol" data-gate="NOT"></div>
+
 **NOT** membalik satu masukan. Masukan `0` menghasilkan `1`, dan masukan `1` menghasilkan `0`. Aturan pembalikan ini juga disebut *negasi*.
 
 Misalkan A menunjukkan apakah jadwal penyiraman aktif. Tanda **Jadwal Mati** menampilkan hasil `NOT A`. Saat jadwal mati, `A = 0` sehingga tanda menyala.
 
-| A | Y = NOT A |
-|:-:|:---------:|
-| 0 | 1 |
-| 1 | 0 |
-
 ## XOR
+
+<div class="lab" data-lab="symbol" data-gate="XOR"></div>
 
 **XOR** singkatan dari *exclusive OR*, atau *atau eksklusif*. Untuk dua masukan, keluaran bernilai `1` jika **tepat satu** masukan aktif. Dengan kata lain, A dan B harus berbeda.
 
@@ -49,17 +54,23 @@ Dengan pasangan `01`, OR dan XOR sama-sama menghasilkan `1` karena ada tepat sat
 
 ## NAND
 
+<div class="lab" data-lab="symbol" data-gate="NAND"></div>
+
 **NAND** membalik hasil AND. Keluaran bernilai `1` selama setidaknya satu masukan bernilai `0`.
 
 Tanda **Penyiraman Belum Siap** menyala saat syarat bedeng kering dan jadwal aktif belum lengkap. Jika bedeng kering dan jadwal mati, `1 AND 0 = 0`. NAND membalik hasil itu menjadi `1`.
 
 ## NOR
 
+<div class="lab" data-lab="symbol" data-gate="NOR"></div>
+
 **NOR** membalik hasil OR. Keluaran bernilai `1` hanya ketika kedua masukan `0`.
 
 Tanda **Kedua Bedeng Lembap** menyala jika kedua sensor kering memberi `0`. Langkahnya adalah `0 OR 0 = 0`, kemudian hasil itu dibalik menjadi `1`.
 
 ## XNOR
+
+<div class="lab" data-lab="symbol" data-gate="XNOR"></div>
 
 **XNOR** membalik hasil XOR. Keluaran bernilai `1` ketika kedua masukan sama.
 

@@ -16,6 +16,11 @@ jumlah akhir     = jumlah sementara XOR simpanan masuk
 simpanan keluar  = (A AND B) OR (jumlah sementara AND simpanan masuk)
 ```
 
+Dalam bentuk diagram, `P` adalah jumlah sementara. XOR pertama menghasilkan `P`, XOR kedua menghasilkan bit jumlah, dan OR menggabungkan dua AND untuk simpanan keluar.
+
+<div class="lab" data-lab="fullAdder"></div>
+<noscript><p>Aktifkan JavaScript untuk melihat diagram penjumlah penuh.</p></noscript>
+
 <details>
 <summary>Lihat tabel kebenaran satu penjumlah penuh</summary>
 
@@ -55,7 +60,7 @@ Pada 15 + 1, tiga kolom pertama bekerja seperti pada 7 + 1. Perbedaannya ada di 
 
 ## Simulasi
 
-Pilih contoh **7 + 1** dan ikuti simpanan dari posisi 1 sampai 8. Lalu pilih **15 + 1** dan bandingkan bit jumlah serta simpanan keluar di posisi 8.
+Diagram blok menunjukkan empat penjumlah penuh (FA). Simpanan keluar dari satu blok masuk ke blok di kirinya. Pilih contoh **7 + 1** dan ikuti simpanan dari posisi 1 sampai 8. Lalu pilih **15 + 1** dan bandingkan bit jumlah serta simpanan keluar di posisi 8.
 
 <div class="lab" data-lab="fourBitAdder"></div>
 <noscript><p>Aktifkan JavaScript untuk menggunakan simulasi.</p></noscript>

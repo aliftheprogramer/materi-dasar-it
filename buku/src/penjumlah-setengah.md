@@ -23,7 +23,7 @@ Kedua gerbang menerima pasangan masukan yang sama. Saat ditulis sebagai bilangan
 | 1 | 0 | 1 | 0 | 01 |
 | 1 | 1 | 0 | 1 | 10 |
 
-**Coba di simulator.** Atur A ke `1` dan B ke `0`. Lihat keluaran XOR dan AND, lalu ubah B ke `1` dan baca hasil biner yang baru.
+**Coba di simulator.** Diagram menunjukkan A dan B masuk ke XOR dan AND sekaligus. Atur A ke `1` dan B ke `0`. Lihat keluaran XOR dan AND, lalu ubah B ke `1` dan baca hasil biner yang baru.
 
 <div class="lab" data-lab="halfAdder"></div>
 <noscript><p>Aktifkan JavaScript untuk menggunakan simulasi.</p></noscript>

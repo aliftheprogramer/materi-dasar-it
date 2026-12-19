@@ -14,6 +14,13 @@ Gerbang logika membaca masukan bernilai `0` atau `1`, lalu menghasilkan satu kel
 | NOR | kedua masukan bernilai `0` |
 | XNOR | kedua masukan bernilai sama |
 
+## Bentuk simbol tiap gerbang
+
+Di diagram rangkaian, setiap gerbang punya bentuk sendiri. Masukan masuk dari kiri dan keluaran `Y` keluar di kanan. Lingkaran kecil di ujung keluaran berarti hasilnya **dibalik** (itu yang membedakan AND dari NAND, OR dari NOR, XOR dari XNOR). Garis ganda di sisi masukan menandai XOR dan XNOR.
+
+<div class="lab" data-lab="symbols"></div>
+<noscript><p>Aktifkan JavaScript untuk melihat simbol gerbang. Aturan tiap gerbang ada pada tabel di atas.</p></noscript>
+
 ## Kenapa OR dan XOR berbeda?
 
 Bayangkan dua sensor yang masing-masing memberi `1` kalau bedengnya kering. Jika hanya satu bedeng kering, OR dan XOR sama-sama menghasilkan `1`. Jika kedua bedeng kering, **OR menghasilkan `1`** karena ada setidaknya satu bedeng kering. **XOR menghasilkan `0`** karena ada dua bedeng kering, sementara aturannya meminta tepat satu.
