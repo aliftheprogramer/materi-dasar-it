@@ -4,15 +4,18 @@ Dokumen ini menjelaskan cara kerja simulator di `kursus/src/assets/lab.js`, cara
 
 ## Cara perubahan sampai ke situs
 
-Menyimpan perubahan ke GitHub **tidak** memperbarui situs. Repo ini tidak punya CI. Situs hanya berubah setelah image Docker dibangun ulang dan container diganti.
+Menyimpan perubahan ke GitHub **tidak** memperbarui situs. Repo ini tidak punya CI. Situs hanya berubah setelah dirakit ulang.
 
 | Langkah | Hasil |
 |---|---|
 | `git push origin main` | Kode tersimpan di GitHub. Situs belum berubah. |
-| `docker build` + ganti container (lihat `README.md`) | Situs publik di InstaBox ikut berubah. |
+| `git pull --ff-only origin main` lalu `./altare.sh rebuild` | Situs di altare diperbarui. |
+| `./altare.sh up` / `down` / `status` | Menyalakan, mematikan, dan melihat alamat situs di altare. |
 | `bash situs.sh` | Pratinjau lokal di `localhost:8000`. Perlu `mdbook`. |
 
-Salinan pratinjau di altare (`~/.local/share/web-belajar-preview/www/materi-dasar-it`) adalah hasil build lama. Salinan itu tidak ikut berubah saat `git pull` dan harus dibangun ulang dengan `rakit.sh`.
+Altare adalah container tanpa hak istimewa (tanpa capability dan user namespace), jadi Docker tidak bisa berjalan di sana. Karena itu `altare.sh` memakai binary mdBook di `.alat/` dan `python3 -m http.server`. Status proses disimpan di `.altare/`. Keduanya diabaikan Git.
+
+Preview lama di altare (`~/.local/share/web-belajar-preview/www/materi-dasar-it`, port 8083) adalah salinan terpisah dan tidak ikut berubah.
 
 Folder `buku/src/assets/lab.js` dan `lab.css` adalah symlink ke `kursus/src/assets/`. Satu perubahan berlaku di buku dan kursus sekaligus.
 
